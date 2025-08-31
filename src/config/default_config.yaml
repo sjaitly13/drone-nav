@@ -1,0 +1,81 @@
+# Default Configuration for Autonomous Drone Navigation System
+
+environment:
+  max_steps: 1000
+  grid_size: 50
+  obstacle_density: 0.2
+  reward_structure:
+    goal_reached: 100
+    obstacle_hit: -50
+    step_penalty: -1
+    progress_reward: 1
+
+agent:
+  dqn:
+    learning_rate: 0.001
+    gamma: 0.99
+    epsilon_start: 1.0
+    epsilon_end: 0.01
+    epsilon_decay: 0.995
+    memory_size: 10000
+    batch_size: 64
+    target_update: 100
+    hidden_size: 128
+  
+  ppo:
+    learning_rate: 0.0003
+    gamma: 0.99
+    gae_lambda: 0.95
+    clip_ratio: 0.2
+    value_loss_coef: 0.5
+    entropy_coef: 0.01
+    max_grad_norm: 0.5
+    ppo_epochs: 4
+    batch_size: 64
+    hidden_size: 128
+
+vision:
+  detection_threshold: 0.5
+  max_detections: 10
+  camera_fov: 90
+  min_contour_area: 100
+  distance_estimation_factor: 1000
+
+training:
+  episodes: 1000
+  save_interval: 100
+  eval_interval: 50
+  log_interval: 10
+  
+  # Early stopping
+  patience: 200
+  min_improvement: 0.01
+  
+  # Model saving
+  save_best_only: true
+  save_last: true
+
+logging:
+  level: INFO
+  log_file: "data/logs/training.log"
+  tensorboard: true
+  wandb: false
+
+evaluation:
+  episodes: 100
+  render: false
+  save_videos: false
+
+hardware:
+  # Real drone integration settings
+  use_real_drone: false
+  drone_type: "simulated"
+  camera_resolution: [640, 480]
+  max_speed: 5.0  # m/s
+  max_altitude: 100  # m
+
+paths:
+  models_dir: "models"
+  data_dir: "data"
+  logs_dir: "data/logs"
+  videos_dir: "data/videos"
