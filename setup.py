@@ -24,7 +24,7 @@ setup(
     description="Autonomous drone navigation using reinforcement learning and computer vision",
     long_description=read_readme(),
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/drone-nav",
+    url="https://github.com/sjaitly13/drone-nav",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 4 - Beta",

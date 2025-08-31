@@ -4,7 +4,7 @@
 
 1. **Clone the repository:**
 ```bash
-git clone https://github.com/yourusername/drone-nav.git
+git clone https://github.com/sjaitly13/drone-nav.git
 cd drone-nav
 ```
 
